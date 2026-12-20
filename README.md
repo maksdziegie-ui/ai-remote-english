@@ -64,3 +64,4 @@ The **Clear plan / abort** button removes pending actions or stops the sequence 
 - The interface is in an early stage of development. The application supports mouse clicks, text input, and specific key presses.
 - You must provide confirmation before each set of actions. Always review the plan and the resulting changes on the screen.
 - Do not enter passwords or sensitive data. Screenshots are sent to the local Ollama instance.
+- 
