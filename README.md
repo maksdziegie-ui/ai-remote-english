@@ -1,4 +1,6 @@
 # ai-remote-english
+# an polish 
+https://github.com/maksdziegie-ui/ai-remote
 # AI Remote
 
 A local assistant for Raspberry Pi OS / Debian running Wayland. The model analyzes a screenshot, formulates a brief plan, and waits for your approval before performing any clicks or keystrokes. Images and commands are sent to a local Ollama service.
