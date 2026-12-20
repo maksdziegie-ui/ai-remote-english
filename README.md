@@ -19,6 +19,7 @@ Install the available system package:
 ```bash
 sudo apt update
 sudo apt install python3-tk grim
+curl -fsSL https://ollama.com/install.sh | sh
 ```
 
 On the Raspberry Pi, the `ydotool` package is not available in the Debian repositories; therefore, I compiled the official version 1.0.4 and installed it to `/usr/local/bin`. To enable control after a reboot, load the `uinput` module and activate the user service:
