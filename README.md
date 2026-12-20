@@ -1,67 +1,61 @@
-# ai-remote-english
-# an polish 
-https://github.com/maksdziegie-ui/ai-remote
-# AI Remote
+AI Remote
 
-A local assistant for Raspberry Pi OS / Debian running Wayland. The model analyzes a screenshot, formulates a brief plan, and waits for your approval before performing any clicks or keystrokes. Images and commands are sent to a local Ollama service.
+Polska wersja: ai-remote
+A local desktop control assistant for Raspberry Pi OS (Debian running Wayland). The app captures a screenshot, sends it to a local vision-language model to generate a short action plan, and waits for your manual approval before executing any clicks or keystrokes.
 
-## Requirements
+Prerequisites
 
-- Python 3 with Tkinter
-- Ollama
-- A multimodal model, e.g., `qwen2.5vl:3b` (the initial download is several GB in size)
-- `grim` and `ydotool`; the `ydotoold` service must be running
+• Python 3 with tkinter
+• Ollama running locally with a vision-capable model (e.g., qwen2.5vl:3b)
+• grim (Wayland screenshot utility) and ydotool (kernel-level input automation with ydotoold daemon running)
 
-## Installation on Debian
+Installation
 
-Install the available system package:
 
-```bash
+1. System packages and Ollama
+
+Install the required system dependencies and Ollama:
+bash
 sudo apt update
-sudo apt install python3-tk grim
+sudo apt install -y python3-tk grim curl
 curl -fsSL https://ollama.com/install.sh | sh
-```
+Używaj kodu z rozwagą.
 
-On the Raspberry Pi, the `ydotool` package is not available in the Debian repositories; therefore, I compiled the official version 1.0.4 and installed it to `/usr/local/bin`. To enable control after a reboot, load the `uinput` module and activate the user service:
+2. Configure ydotool and uinput
 
-```bash
+Because ydotool is missing from standard Debian repositories on Raspberry Pi OS, compile version 1.0.4 (or newer) from source and install it to /usr/local/bin.
+Load the uinput kernel module and enable it on boot:
+bash
 sudo modprobe uinput
-echo uinput | sudo tee /etc/modules-load.d/uinput.conf
-ls -l /dev/uinput
+echo "uinput" | sudo tee /etc/modules-load.d/uinput.conf
+Używaj kodu z rozwagą.
+Make sure /etc/udev/rules.d/99-uinput.rules grants read/write access (crw-rw----) to the input group for /dev/uinput. Then enable and start the user daemon:
+bash
 systemctl --user enable --now ydotoold.service
-ydotool debug
-```
-
-The rule file `/etc/udev/rules.d/99-uinput.rules` grants access to the `input` group. Verify that `ls -l /dev/uinput` shows the `input` group and permissions set to `crw-rw----`. Source code and instructions can be found in the [official project repository](https://github.com/ReimuNotMoe/ydotool). Install Ollama by following the Linux instructions at [ollama.com](https://ollama.com/download/linux), then download the model:
-
-```bash
-ollama pull qwen2.5vl:3b
-```
-
-The Ollama service should be listening locally at `127.0.0.1:11434`.
-
-You can check the daemon's status with the following command:
-
-```bash
 systemctl --user status ydotoold
-```
+Używaj kodu z rozwagą.
 
-## Running the application
+3. Pull the AI model
 
-In the `ai-remote` directory, run:
+Ensure the Ollama service is listening on 127.0.0.1:11434, then download the multimodal model (several GB):
+bash
+ollama pull qwen2.5vl:3b
+Używaj kodu z rozwagą.
 
-```bash
+Usage
+
+1. Navigate to the project directory and start the app:bash
 python3 main.py
-```
+Używaj kodu z rozwagą.
+2. Type your instruction in the prompt box.
+3. Click Prepare plan to let the model inspect the screen and suggest actions.
+4. Review the proposed steps and click to approve them. After each batch finishes, review the screen and prepare a new plan so the assistant can evaluate the updated state.
+5. Use Clear plan / abort to discard pending actions or stop execution after the current step.
 
-Enter a command in Polish, select **Prepare plan**, review the proposed actions, and confirm them by clicking the button. After each set of actions, check the screen and generate a new plan so the assistant can evaluate the current view.
+Limitations & Safety
 
-The **Clear plan / abort** button removes pending actions or stops the sequence after the current action is completed.
-
-## Limitations
-
-- The model runs on the Raspberry Pi's CPU, so responses may be slow.
-- The interface is in an early stage of development. The application supports mouse clicks, text input, and specific key presses.
-- You must provide confirmation before each set of actions. Always review the plan and the resulting changes on the screen.
-- Do not enter passwords or sensitive data. Screenshots are sent to the local Ollama instance.
-- 
+• Performance: Running inference on a Raspberry Pi CPU takes time, so responses may be slow.
+• Early stage: Currently supports basic mouse clicks, text typing, and selected keys.
+• Human-in-the-loop: Approval is required before every batch—always double-check the plan and on-screen result.
+• Privacy: Do not enter passwords or sensitive data while using the app. Screenshots are sent to your local Ollama instance.
+# ai nie dotyka¢
